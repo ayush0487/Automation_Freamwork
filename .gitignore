@@ -1,0 +1,45 @@
+# Maven
+/target/
+!target/.gitkeep
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Selenium/WebDriver downloads
+webdriver-screenshots/
+
+# Java build artifacts
+*.class
+*.jar
+
+# Test result folders
+surefire-reports/
+**/target/surefire-reports/
+
+# Others
+*.swp
+*~
