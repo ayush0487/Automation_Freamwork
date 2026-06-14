@@ -18,8 +18,8 @@ public class LogoutTest extends BaseTest {
 
     @BeforeMethod
     public void setupPages() {
-        loginPage = new LoginPage(driver);
-        logoutPage = new LogoutPage(driver);
+        loginPage = new LoginPage(BaseTest.getDriver());
+        logoutPage = new LogoutPage(BaseTest.getDriver());
     }
 
     @Test
@@ -27,7 +27,7 @@ public class LogoutTest extends BaseTest {
         loginPage.login("gopinegi0487@gmail.com", "Ayush@0487");
         logoutPage.LougoutClick();
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(BaseTest.getDriver(), Duration.ofSeconds(10));
         Assert.assertTrue(
                 wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[@href='/login']"))).isDisplayed(),
                 "Signup / Login link should be visible after logout"

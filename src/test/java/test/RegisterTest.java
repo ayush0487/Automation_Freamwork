@@ -15,7 +15,7 @@ public class RegisterTest extends BaseTest{
     @BeforeMethod
     public void  setupdriver()
     {
-        Registerpage=new RegisterPage(driver);
+        Registerpage=new RegisterPage(BaseTest.getDriver());
     }
     @Test
     public void ValidRegister()
@@ -23,16 +23,16 @@ public class RegisterTest extends BaseTest{
         Registerpage.Register("ayush","ts4624136@gmail.com","Ayush@0487","Ayush","Negi","#88 shiv dayal puri","Haryana","yamuna nagar","135001","1472583690");
 
         String expectedUrl = "https://automationexercise.com/account_created";
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(BaseTest.getDriver(), Duration.ofSeconds(10));
         boolean accountCreated = wait.until(ExpectedConditions.urlToBe(expectedUrl));
-        Assert.assertTrue(accountCreated, "Account was not created. Current URL: " + driver.getCurrentUrl());
+        Assert.assertTrue(accountCreated, "Account was not created. Current URL: " + BaseTest.getDriver().getCurrentUrl());
     }
 
     @Test
     public void existingEmailTest()
     {
         Registerpage.emailTest("ayush", "ts4624136@gmail.com");
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(BaseTest.getDriver(), Duration.ofSeconds(10));
         WebElement errorMessageElement = wait.until(
             ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[@style='color: red;']"))
         );
@@ -45,7 +45,7 @@ public class RegisterTest extends BaseTest{
     public void emptyEmailTest(){
 
         Registerpage.emailTest("ayush", " ");
-        WebElement emailField = driver.findElement(By.xpath("//input[@data-qa='signup-email']"));
+        WebElement emailField = BaseTest.getDriver().findElement(By.xpath("//input[@data-qa='signup-email']"));
         String actualValidationMessage = emailField.getAttribute("validationMessage");
         String expectedValidationMessage = "Please fill out this field.";
         Assert.assertEquals(actualValidationMessage,expectedValidationMessage,"Empty fild ke bad bhi error nahi dikha ");

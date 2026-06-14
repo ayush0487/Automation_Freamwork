@@ -16,7 +16,7 @@ public class ProductTest extends BaseTest {
     @BeforeMethod
     public void setupdriver()
     {
-        productpage=new ProductPage(driver);
+        productpage=new ProductPage(BaseTest.getDriver());
     }
 
     @Test

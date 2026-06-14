@@ -2,13 +2,26 @@
 
 <suite name="Automation Suite">
 
-    <test name="Login Test">
+    <!-- Global Listener Registration -->
+    <!-- This listener will be applied to all tests in the suite -->
+    <listeners>
+        <listener class-name="utils.TestListener"/>
+    </listeners>
 
+    <!-- Test Definition -->
+    <test name="Login Test">
         <classes>
             <class name="test.LoginTest"/>
             <class name="test.LogoutTest"/>
         </classes>
-
     </test>
+
+    <!-- Additional Test Suites can be added below -->
+    <!-- <test name="Product Test">
+        <classes>
+            <class name="test.ProductTest"/>
+            <class name="test.CartTest"/>
+        </classes>
+    </test> -->
 
 </suite>
