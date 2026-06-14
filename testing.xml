@@ -1,6 +1,6 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="Automation Suite">
+<suite name="Automation Suite" parallel="false" thread-count="1">
 
     <!-- Global Listener Registration -->
     <!-- This listener will be applied to all tests in the suite -->
@@ -8,20 +8,33 @@
         <listener class-name="utils.TestListener"/>
     </listeners>
 
-    <!-- Test Definition -->
-    <test name="Login Test">
+    <!-- Authentication Tests -->
+    <test name="Authentication Tests">
         <classes>
             <class name="test.LoginTest"/>
             <class name="test.LogoutTest"/>
         </classes>
     </test>
 
-    <!-- Additional Test Suites can be added below -->
-    <!-- <test name="Product Test">
+    <!-- Registration Tests -->
+    <test name="Registration Tests">
+        <classes>
+            <class name="test.RegisterTest"/>
+        </classes>
+    </test>
+
+    <!-- Product Tests -->
+    <test name="Product Tests">
         <classes>
             <class name="test.ProductTest"/>
+        </classes>
+    </test>
+
+    <!-- Shopping Cart Tests -->
+    <test name="Shopping Cart Tests">
+        <classes>
             <class name="test.CartTest"/>
         </classes>
-    </test> -->
+    </test>
 
 </suite>
